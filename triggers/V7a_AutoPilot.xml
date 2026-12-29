@@ -1,0 +1,258 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TriggernometryExport PluginVersion="2.4.3.0">
+  <ExportedFolder Id="24911302-124c-4a5f-912c-5f17df94b414" Enabled="true" Name="异闻商客奇谭 4 人自动处理（V7a-Auto v0.6.0 · ACT→鲶鱼精→DmuAutoPilot）" RawEnvironmentVariables="prefix = V7aAuto&#xD;&#xA;zone = 1317" FFXIVZoneFilterEnabled="False" FfxivZoneFilterRegularExpression="^(1317|525|异闻商客奇谭)$">
+    <Folders>
+      <Folder Id="3dc2b84e-b364-4be6-a78c-d2b484a4023b" Enabled="true" Name="0.总开关与说明（输入 /e v7aauto …）">
+        <Triggers>
+          <Trigger Enabled="true" Id="31e1f079-6554-4f89-8c84-1bc6ae30a96c" Name="[开关] /e v7aauto on｜开启自动走位/面向/机制处理" RegularExpression="^.{15}\S+ 00:0038:: *(?i)v7aauto +on *$" Sequential="True">
+            <Actions>
+              <Action OrderNumber="1" ActionType="NamedCallback" Asynchronous="False" NamedCallbackName="command" NamedCallbackParam="/dmuauto on" />
+              <Action OrderNumber="2" ActionType="LogMessage" LogMessageText="[V7aAuto] 已开启：请先确认 /e v7aauto role T|H|D1|D2，且本机已装 DmuAutoPilot v0.6.0（共用插件）" LogProcess="True" LogProcessACT="True" />
+            </Actions>
+          </Trigger>
+          <Trigger Enabled="true" Id="2e3d4184-565a-4e0f-b106-57e1ccf0c0db" Name="[开关] /e v7aauto off｜全部关闭并停止寻路" RegularExpression="^.{15}\S+ 00:0038:: *(?i)v7aauto +off *$" Sequential="True">
+            <Actions>
+              <Action OrderNumber="1" ActionType="NamedCallback" Asynchronous="False" NamedCallbackName="command" NamedCallbackParam="/dmuauto off" />
+              <Action OrderNumber="2" ActionType="LogMessage" LogMessageText="[V7aAuto] 已全部关闭并停止寻路" LogProcess="True" LogProcessACT="True" />
+            </Actions>
+          </Trigger>
+          <Trigger Enabled="true" Id="f7c57a7a-c5ea-478b-8062-99089e53853c" Name="[开关] /e v7aauto stop｜停止当前寻路" RegularExpression="^.{15}\S+ 00:0038:: *(?i)v7aauto +stop *$" Sequential="True">
+            <Actions>
+              <Action OrderNumber="1" ActionType="NamedCallback" Asynchronous="False" NamedCallbackName="command" NamedCallbackParam="/dmuauto stop" />
+              <Action OrderNumber="2" ActionType="LogMessage" LogMessageText="[V7aAuto] 已停止当前寻路" LogProcess="True" LogProcessACT="True" />
+            </Actions>
+          </Trigger>
+          <Trigger Enabled="true" Id="b7051b72-1cb9-41ce-8b96-52b66d7af665" Name="[开关] /e v7aauto move on｜自动走位开" RegularExpression="^.{15}\S+ 00:0038:: *(?i)v7aauto +move +on *$" Sequential="True">
+            <Actions>
+              <Action OrderNumber="1" ActionType="NamedCallback" Asynchronous="False" NamedCallbackName="command" NamedCallbackParam="/dmuauto move on" />
+              <Action OrderNumber="2" ActionType="LogMessage" LogMessageText="[V7aAuto] 自动走位=开（move on）" LogProcess="True" LogProcessACT="True" />
+            </Actions>
+          </Trigger>
+          <Trigger Enabled="true" Id="d0ad37e2-5805-4d9b-aad8-e170254c9601" Name="[开关] /e v7aauto move off｜自动走位关（仍计算/回显，不移动）" RegularExpression="^.{15}\S+ 00:0038:: *(?i)v7aauto +move +off *$" Sequential="True">
+            <Actions>
+              <Action OrderNumber="1" ActionType="NamedCallback" Asynchronous="False" NamedCallbackName="command" NamedCallbackParam="/dmuauto move off" />
+              <Action OrderNumber="2" ActionType="LogMessage" LogMessageText="[V7aAuto] 自动走位=关（move off）" LogProcess="True" LogProcessACT="True" />
+            </Actions>
+          </Trigger>
+          <Trigger Enabled="true" Id="554a08a9-c838-40ee-9068-75eb7ac0fd35" Name="[自检] /e v7aauto probe｜链路自检" RegularExpression="^.{15}\S+ 00:0038:: *(?i)v7aauto +probe *$" Sequential="True">
+            <Actions>
+              <Action OrderNumber="1" ActionType="NamedCallback" Asynchronous="False" NamedCallbackName="command" NamedCallbackParam="/dmuauto probe" />
+              <Action OrderNumber="2" ActionType="LogMessage" LogMessageText="[V7aAuto] 已下发链路自检，请查看聊天栏 [DmuAuto] probe 输出" LogProcess="True" LogProcessACT="True" />
+            </Actions>
+          </Trigger>
+          <Trigger Enabled="true" Id="49932281-8190-49ff-8487-d7a86a132ae5" Name="[自检] /e v7aauto status｜查看状态" RegularExpression="^.{15}\S+ 00:0038:: *(?i)v7aauto +status *$" Sequential="True">
+            <Actions>
+              <Action OrderNumber="1" ActionType="NamedCallback" Asynchronous="False" NamedCallbackName="command" NamedCallbackParam="/dmuauto status" />
+              <Action OrderNumber="2" ActionType="NamedCallback" Asynchronous="False" NamedCallbackName="command" NamedCallbackParam="/dmuauto v7a statusreport" />
+              <Action OrderNumber="3" ActionType="LogMessage" LogMessageText="[V7aAuto] 已请求状态" LogProcess="True" LogProcessACT="True" />
+            </Actions>
+          </Trigger>
+          <Trigger Enabled="true" Id="f9650dc2-5da0-4469-9a78-afc33463d174" Name="[开关] /e v7aauto reset｜重置本场机制状态" RegularExpression="^.{15}\S+ 00:0038:: *(?i)v7aauto +reset *$" Sequential="True">
+            <Actions>
+              <Action OrderNumber="1" ActionType="NamedCallback" Asynchronous="False" NamedCallbackName="command" NamedCallbackParam="/dmuauto v7a reset" />
+              <Action OrderNumber="2" ActionType="LogMessage" LogMessageText="[V7aAuto] 已重置机制状态" LogProcess="True" LogProcessACT="True" />
+            </Actions>
+          </Trigger>
+          <Trigger Enabled="true" Id="ba424c5a-f69c-451f-b33c-09f23df40a56" Name="[来源] /e v7aauto source v7a｜位置来源=异闻 V7a（bby 定义）" RegularExpression="^.{15}\S+ 00:0038:: *(?i)v7aauto +source +v7a *$" Sequential="True">
+            <Actions>
+              <Action OrderNumber="1" ActionType="NamedCallback" Asynchronous="False" NamedCallbackName="command" NamedCallbackParam="/dmuauto source v7a" />
+              <Action OrderNumber="2" ActionType="LogMessage" LogMessageText="[V7aAuto] 位置来源=v7a（异闻商客奇谭，位置定义取自 bby V7a）" LogProcess="True" LogProcessACT="True" />
+            </Actions>
+          </Trigger>
+          <Trigger Enabled="true" Id="e4c9e256-1c05-47ad-901e-6c932d96250a" Name="[说明] /e v7aauto help｜显示使用说明" RegularExpression="^.{15}\S+ 00:0038:: *(?i)v7aauto +help *$" Sequential="True">
+            <Actions>
+              <Action OrderNumber="1" ActionType="LogMessage" LogMessageText="[V7aAuto] 用法：/e v7aauto on|off|stop|move on|off|probe|status|reset|source v7a|help；/e v7aauto role T|H|D1|D2（也可直接用 /dmuauto role）。固定 4 人：PLD(T)+SGE(H 贤者)+MCH(D1 左)+BLM(D2 右)，未声明时插件按职业自动判定。" LogProcess="True" LogProcessACT="True" />
+              <Action OrderNumber="2" ActionType="LogMessage" LogMessageText="[V7aAuto] 输出循环与减伤/治疗轴交给 AEAssist4 时间轴 m6d1（T=ai.pld/H=ai.sge/D1=ai.mch/D2=ai.blm）；本套触发器只负责机制走位/面向/击退/拉线，与绝妖星 8 人 DMU 触发器按区域 1317/1363 完全隔离。" LogProcess="True" LogProcessACT="True" />
+            </Actions>
+          </Trigger>
+          <Trigger Enabled="true" Id="8427216c-5ef1-4ca1-a601-4f4b03a1114c" Name="[职能] /e v7aauto role T｜坦克（PLD）" RegularExpression="^.{15}\S+ 00:0038:: *(?i)v7aauto +role +(T|MT) *$" Sequential="True">
+            <Actions>
+              <Action OrderNumber="1" ActionType="NamedCallback" Asynchronous="False" NamedCallbackName="command" NamedCallbackParam="/dmuauto role T" />
+              <Action OrderNumber="2" ActionType="LogMessage" LogMessageText="[V7aAuto] 职能=T（坦克 PLD）" LogProcess="True" LogProcessACT="True" />
+            </Actions>
+          </Trigger>
+          <Trigger Enabled="true" Id="f83a3bd6-0d3c-4afa-b4e3-fcebea765065" Name="[职能] /e v7aauto role H｜奶妈（SGE 贤者）" RegularExpression="^.{15}\S+ 00:0038:: *(?i)v7aauto +role +(H|H1|H2) *$" Sequential="True">
+            <Actions>
+              <Action OrderNumber="1" ActionType="NamedCallback" Asynchronous="False" NamedCallbackName="command" NamedCallbackParam="/dmuauto role H" />
+              <Action OrderNumber="2" ActionType="LogMessage" LogMessageText="[V7aAuto] 职能=H（奶妈 SGE 贤者）" LogProcess="True" LogProcessACT="True" />
+            </Actions>
+          </Trigger>
+          <Trigger Enabled="true" Id="b42c81d4-9bb3-4e63-9322-b32ccb4f527a" Name="[职能] /e v7aauto role D1｜DPS1（左侧，MCH）" RegularExpression="^.{15}\S+ 00:0038:: *(?i)v7aauto +role +D1 *$" Sequential="True">
+            <Actions>
+              <Action OrderNumber="1" ActionType="NamedCallback" Asynchronous="False" NamedCallbackName="command" NamedCallbackParam="/dmuauto role D1" />
+              <Action OrderNumber="2" ActionType="LogMessage" LogMessageText="[V7aAuto] 职能=D1（左侧 DPS，MCH）" LogProcess="True" LogProcessACT="True" />
+            </Actions>
+          </Trigger>
+          <Trigger Enabled="true" Id="bc9612cb-c1ef-4397-82a2-5a42c655bc34" Name="[职能] /e v7aauto role D2｜DPS2（右侧，BLM）" RegularExpression="^.{15}\S+ 00:0038:: *(?i)v7aauto +role +D2 *$" Sequential="True">
+            <Actions>
+              <Action OrderNumber="1" ActionType="NamedCallback" Asynchronous="False" NamedCallbackName="command" NamedCallbackParam="/dmuauto role D2" />
+              <Action OrderNumber="2" ActionType="LogMessage" LogMessageText="[V7aAuto] 职能=D2（右侧 DPS，BLM）" LogProcess="True" LogProcessACT="True" />
+            </Actions>
+          </Trigger>
+        </Triggers>
+      </Folder>
+      <Folder Id="d220da26-04ad-4e9f-a90e-50c5061c4a17" Enabled="true" Name="1.区域与Boss识别（进入 1317 后按 Boss 刷新区）">
+        <Triggers>
+          <Trigger Enabled="true" Id="1ee1d6b2-438a-4f7d-ba2b-b8cc1be76ec6" Name="[区域] 人鱼达莉娅出现 → 区域 1164（Boss1）" RegularExpression="^.{15}\S+ 03:4[0-9A-F]{7}:人鱼达莉娅:(?:[^:]*:){0,10}[0-9]{7,}:[0-9]{7,}:" Sequential="True">
+            <Actions>
+              <Action OrderNumber="1" ActionType="NamedCallback" Asynchronous="False" NamedCallbackName="command" NamedCallbackParam="/dmuauto v7a zone 1164" />
+            </Actions>
+          </Trigger>
+          <Trigger Enabled="true" Id="bb62aaad-ab71-48b7-abdd-b439db0446c0" Name="[区域] 剑术大师出现 → 区域 1165（Boss2）" RegularExpression="^.{15}\S+ 03:4[0-9A-F]{7}:剑术大师:(?:[^:]*:){0,10}[0-9]{7,}:[0-9]{7,}:" Sequential="True">
+            <Actions>
+              <Action OrderNumber="1" ActionType="NamedCallback" Asynchronous="False" NamedCallbackName="command" NamedCallbackParam="/dmuauto v7a zone 1165" />
+            </Actions>
+          </Trigger>
+          <Trigger Enabled="true" Id="674db85f-a8f2-4730-96d7-eca700e5adc6" Name="[区域] 火仙女佩莉出现 → 区域 1163（Boss3）" RegularExpression="^.{15}\S+ 03:4[0-9A-F]{7}:火仙女佩莉:(?:[^:]*:){0,10}[0-9]{7,}:[0-9]{7,}:" Sequential="True">
+            <Actions>
+              <Action OrderNumber="1" ActionType="NamedCallback" Asynchronous="False" NamedCallbackName="command" NamedCallbackParam="/dmuauto v7a zone 1163" />
+            </Actions>
+          </Trigger>
+          <Trigger Enabled="true" Id="374f9283-8dc8-468c-9da9-35bb0ccc2f77" Name="[区域] 战斗开始 → 重置本场状态" RegularExpression="^.{15}\S+ 00:0039::.*战斗开始" Sequential="True">
+            <Actions>
+              <Action OrderNumber="1" ActionType="NamedCallback" Asynchronous="False" NamedCallbackName="command" NamedCallbackParam="/dmuauto v7a start" />
+            </Actions>
+          </Trigger>
+        </Triggers>
+      </Folder>
+      <Folder Id="3a2e9f12-458a-46c5-8b73-0f66f1c681a1" Enabled="true" Name="2.原始日志转发（14/1A/1B/100B8/101/101B/1019D/105/107/108/110F/03）">
+        <Triggers>
+          <Trigger Enabled="true" Id="27329fee-46d6-4578-a01a-c3815aac5c3b" Name="[14] NPC 读条 → v7a cast" RegularExpression="^.{15}\S+ 14:(?&lt;sid&gt;4.{7}):([^:]|: )*:(?&lt;aid&gt;[0-9A-F]{4}):([^:]|: )*:(?&lt;tid&gt;[^:]*):([^:]|: )*:(?&lt;ct&gt;[^:]+):(?&lt;x&gt;[^:]+):(?&lt;y&gt;[^:]+):(?&lt;z&gt;[^:]+):(?&lt;h&gt;[^:]+)" Sequential="True">
+            <Actions>
+              <Action OrderNumber="1" ActionType="NamedCallback" Asynchronous="False" NamedCallbackName="command" NamedCallbackParam="/dmuauto v7a cast ${aid} ${x} ${y} ${h} ${ct} ${sid} ${tid}" />
+            </Actions>
+          </Trigger>
+          <Trigger Enabled="true" Id="9346ece0-f716-4535-953f-b444903c4809" Name="[1A] 关键状态（1276/871-874/4E9/B7B/9D6/12A5-12B3/4615-4617）→ v7a status" RegularExpression="^.{15}\S+ 1A:(?&lt;aid&gt;1276|87[1-4]|4E9|B7B|9D6|12A[5-9A-F]|12B[0-3]|461[5-7]|120[789]):[^:]+:(?&lt;t&gt;[^:]+):.{8}:[^:]*:(?&lt;tid&gt;1.{7}):" Sequential="True">
+            <Actions>
+              <Action OrderNumber="1" ActionType="NamedCallback" Asynchronous="False" NamedCallbackName="command" NamedCallbackParam="/dmuauto v7a status ${aid} ${t} ${tid}" />
+            </Actions>
+          </Trigger>
+          <Trigger Enabled="true" Id="f30e9ee5-1dca-4fa5-9e0a-95839a91c8fe" Name="[1B] 钢月/三角/蓝符咒/分摊点名 014C/014D/028C/0080/00B9/0277/023C → v7a marker" RegularExpression="^.{15}\S+ 1B:(?&lt;src&gt;.{8}):[^:]*:[^:]*:[^:]*:(?&lt;type&gt;014C|014D|028C|0080|00B9|0277|023C|0E[0-9A-F]{2}):(?&lt;tid&gt;[0-9A-Fa-f]{8}):" Sequential="True">
+            <Actions>
+              <Action OrderNumber="1" ActionType="NamedCallback" Asynchronous="False" NamedCallbackName="command" NamedCallbackParam="/dmuauto v7a marker ${tid} ${type}" />
+            </Actions>
+          </Trigger>
+          <Trigger Enabled="true" Id="ad7b6561-de83-4802-a910-4069021b1d54" Name="[101B] 回转幻舞旋转图标 → v7a spinicon" RegularExpression="^.{15}\S+ 101B:(?&lt;type&gt;027[45]|028[67]):4.{7}:[^:]*:[^:]*:19057:(?&lt;x&gt;[^:]+):(?&lt;y&gt;[^:]+):(?&lt;z&gt;[^:]+):(?&lt;h&gt;[^:]+)" Sequential="True">
+            <Actions>
+              <Action OrderNumber="1" ActionType="NamedCallback" Asynchronous="False" NamedCallbackName="command" NamedCallbackParam="/dmuauto v7a spinicon ${type} ${x} ${y} ${h}" />
+            </Actions>
+          </Trigger>
+          <Trigger Enabled="true" Id="36960c41-c9b0-47ed-90e3-a2d4a6c79083" Name="[1B] 四连远近旋转图标 → v7a farnearicon" RegularExpression="^.{15}\S+ 1B:4.{7}:[^:]*:[^:]*:[^:]*:(?&lt;type&gt;027[01]|028[45]):" Sequential="True">
+            <Actions>
+              <Action OrderNumber="1" ActionType="NamedCallback" Asynchronous="False" NamedCallbackName="command" NamedCallbackParam="/dmuauto v7a farnearicon ${type}" />
+            </Actions>
+          </Trigger>
+          <Trigger Enabled="true" Id="2b16a777-82f0-485d-9a87-c8fb1016ec54" Name="[1A] 四连远近 B9A → v7a farnearnear" RegularExpression="^.{15}\S+ 1A:B9A:[^:]+:(?&lt;t&gt;[^:]+):.{8}:[^:]*:4.{7}:[^:]*:(?&lt;type&gt;3F[45]):" Sequential="True">
+            <Actions>
+              <Action OrderNumber="1" ActionType="NamedCallback" Asynchronous="False" NamedCallbackName="command" NamedCallbackParam="/dmuauto v7a farnearnear ${type}" />
+            </Actions>
+          </Trigger>
+          <Trigger Enabled="true" Id="4f185086-ff01-4aea-b9a6-c76a934671f2" Name="[100B8] 家臣唱歌顺序 → v7a order" RegularExpression="^.{15}\S+ 100B8:(?&lt;id&gt;.{8}):[^:]*:[^:]*:[^:]*:(?&lt;x&gt;[^:]+):(?&lt;y&gt;[^:]+):(?&lt;z&gt;[^:]+):(?&lt;h&gt;[^:]+):(?&lt;vfxId&gt;AB[5789A]):" Sequential="True">
+            <Actions>
+              <Action OrderNumber="1" ActionType="NamedCallback" Asynchronous="False" NamedCallbackName="command" NamedCallbackParam="/dmuauto v7a order ${vfxId}" />
+            </Actions>
+          </Trigger>
+          <Trigger Enabled="true" Id="dda99ee6-3791-4742-b6f8-e6d34a9ac993" Name="[1019D] 球碎裂 → v7a orb" RegularExpression="^.{15}\S+ 1019D:(?&lt;id&gt;4.{7}):[^:]*:[^:]*:2015004:(?&lt;x&gt;[^:]+):(?&lt;y&gt;[^:]+):(?&lt;z&gt;[^:]+):(?&lt;h&gt;[^:]+):10:20:" Sequential="True">
+            <Actions>
+              <Action OrderNumber="1" ActionType="NamedCallback" Asynchronous="False" NamedCallbackName="command" NamedCallbackParam="/dmuauto v7a orb ${x} ${y}" />
+            </Actions>
+          </Trigger>
+          <Trigger Enabled="true" Id="0f98186f-0a49-43ed-bee1-32d858de4d78" Name="[105] 指令1蓝标 → v7a blue" RegularExpression="^.{15}\S+ 105:Add.*?:BNpcID:(?&lt;bnpcid&gt;1EBF1B).*?:PosX:(?&lt;x&gt;[^:]+):PosY:(?&lt;y&gt;[^:]+):" Sequential="True">
+            <Actions>
+              <Action OrderNumber="1" ActionType="NamedCallback" Asynchronous="False" NamedCallbackName="command" NamedCallbackParam="/dmuauto v7a blue ${x} ${y}" />
+            </Actions>
+          </Trigger>
+          <Trigger Enabled="true" Id="9cff7b6c-8bc4-4f2c-92bb-5191ef8665a1" Name="[107] 空中漫游 B315 → v7a white" RegularExpression="^.{15}\S+ 107:(?&lt;sid&gt;4.{7}):(?&lt;aid&gt;B315):(?&lt;x&gt;[^:]+):(?&lt;y&gt;[^:]+):(?&lt;z&gt;[^:]+):(?&lt;h&gt;[^:]+)" Sequential="True">
+            <Actions>
+              <Action OrderNumber="1" ActionType="NamedCallback" Asynchronous="False" NamedCallbackName="command" NamedCallbackParam="/dmuauto v7a white ${h}" />
+            </Actions>
+          </Trigger>
+          <Trigger Enabled="true" Id="fb41531b-6d57-4904-8bb1-4d3413080357" Name="[107] 线塔北侧分身 B18A/B → v7a phantom" RegularExpression="^.{15}\S+ 107:(?&lt;sid&gt;4.{7}):(?&lt;aid&gt;B18[AB]):(?&lt;x&gt;-7[56][^:]+):(?&lt;y&gt;-82[^:]+):(?&lt;z&gt;[^:]+):(?&lt;h&gt;[^:]+)" Sequential="True">
+            <Actions>
+              <Action OrderNumber="1" ActionType="NamedCallback" Asynchronous="False" NamedCallbackName="command" NamedCallbackParam="/dmuauto v7a phantom ${aid} ${h}" />
+            </Actions>
+          </Trigger>
+          <Trigger Enabled="true" Id="b5d38c41-6f2a-4c07-9e15-2a7d4e8c1f60" Name="[107] 迷人移动组 V7A_CHARMGRP → v7a charmgrp" RegularExpression="^.{15}\S+ 107:V7A_CHARMGRP:(?&lt;g&gt;[12]):(?&lt;r1&gt;T|H|D1|D2):(?&lt;r2&gt;T|H|D1|D2)" Sequential="True">
+            <Actions>
+              <Action OrderNumber="1" ActionType="NamedCallback" Asynchronous="False" NamedCallbackName="command" NamedCallbackParam="/dmuauto v7a charmgrp ${g} ${r1} ${r2}" />
+            </Actions>
+          </Trigger>
+          <Trigger Enabled="true" Id="7c1f4a52-3a0e-4f61-9b1d-5c2a7f9e0d13" Name="[107] 四三角安全区 V7A_SAFE → v7a safe" RegularExpression="^.{15}\S+ 107:V7A_SAFE:(?&lt;v&gt;[-0-9. ]+)$" Sequential="True">
+            <Actions>
+              <Action OrderNumber="1" ActionType="NamedCallback" Asynchronous="False" NamedCallbackName="command" NamedCallbackParam="/dmuauto v7a safe ${v}" />
+            </Actions>
+          </Trigger>
+          <Trigger Enabled="true" Id="0ed2e6de-cec6-4d68-87e4-9f49ee362b8b" Name="[107] 线塔坐标 V7A_TOWER → v7a towerpos" RegularExpression="^.{15}\S+ 107:V7A_TOWER:(?&lt;x&gt;-?[0-9]+(?:\.[0-9]+)?):(?&lt;y&gt;-?[0-9]+(?:\.[0-9]+)?):(?&lt;code&gt;[0-9A-Fa-f]{2}|--)" Sequential="True">
+            <Actions>
+              <Action OrderNumber="1" ActionType="NamedCallback" Asynchronous="False" NamedCallbackName="command" NamedCallbackParam="/dmuauto v7a towerpos ${x} ${y} ${code}" />
+            </Actions>
+          </Trigger>
+          <Trigger Enabled="true" Id="1b6312f1-b2f9-4a3b-aa44-7057930a74a2" Name="[101] 线塔 MapEffect → v7a tower" RegularExpression="^.{15}\S+ 101:[^:]*:0002....:(?&lt;pos&gt;0[13579BDF])" Sequential="True">
+            <Actions>
+              <Action OrderNumber="1" ActionType="NamedCallback" Asynchronous="False" NamedCallbackName="command" NamedCallbackParam="/dmuauto v7a tower ${pos}" />
+            </Actions>
+          </Trigger>
+          <Trigger Enabled="true" Id="e6d43954-c0f8-4372-9b27-f3f077bb3313" Name="[107] 冰火直条 B17E/F → v7a fireiceline" RegularExpression="^.{15}\S+ 107:(?&lt;sid&gt;4.{7}):(?&lt;aid&gt;B17[EF]):(?&lt;x&gt;[^:]+):(?&lt;y&gt;[^:]+):(?&lt;z&gt;[^:]+):(?&lt;h&gt;[^:]+)" Sequential="True">
+            <Actions>
+              <Action OrderNumber="1" ActionType="NamedCallback" Asynchronous="False" NamedCallbackName="command" NamedCallbackParam="/dmuauto v7a fireiceline ${aid}" />
+            </Actions>
+          </Trigger>
+          <Trigger Enabled="true" Id="e626ccaa-9d43-4f11-affc-89c22c1910b6" Name="[110F] 火宝石 19058 → v7a fireicegem" RegularExpression="^.{15}\S+ 110F:(?&lt;id&gt;.{8}):[^:]*:[^:]*:(?&lt;bnpcid&gt;19058):(?&lt;x&gt;-7[45][^:]*):(?&lt;y&gt;[^:]*):(?&lt;z&gt;[^:]*):(?&lt;h&gt;[^:]*)" Sequential="True">
+            <Actions>
+              <Action OrderNumber="1" ActionType="NamedCallback" Asynchronous="False" NamedCallbackName="command" NamedCallbackParam="/dmuauto v7a fireicegem ${x} ${y}" />
+            </Actions>
+          </Trigger>
+          <Trigger Enabled="true" Id="2c06857d-eefd-44a8-a935-a52af11e44a4" Name="[108] 毯子跳跃 B831 → v7a fireiceice" RegularExpression="^.{15}\S+ 108:(?&lt;sid&gt;4.{7}):(?&lt;aid&gt;B831):.{8}:[^:]*:(?&lt;x&gt;[^:]+):(?&lt;y&gt;[^:]+):(?&lt;z&gt;[^:]+):(?&lt;h&gt;[^:]+)" Sequential="True">
+            <Actions>
+              <Action OrderNumber="1" ActionType="NamedCallback" Asynchronous="False" NamedCallbackName="command" NamedCallbackParam="/dmuauto v7a fireiceice ${sid} ${x} ${y}" />
+            </Actions>
+          </Trigger>
+          <Trigger Enabled="true" Id="8b5d0c52-7a3e-4f71-9b8c-3f2a6e1d4c90" Name="[110F] 魔法绒毯 19060 spawn（全量三块）→ v7a fireicecarpet" RegularExpression="^.{15}\S+ 110F:(?&lt;id&gt;.{8}):[^:]*:[^:]*:19060:(?&lt;x&gt;[^:]+):(?&lt;y&gt;[^:]+):(?&lt;z&gt;[^:]+):(?&lt;h&gt;[^:]*)" Sequential="True">
+            <Actions>
+              <Action OrderNumber="1" ActionType="NamedCallback" Asynchronous="False" NamedCallbackName="command" NamedCallbackParam="/dmuauto v7a fireicecarpet ${id} ${x} ${y}" />
+            </Actions>
+          </Trigger>
+          <Trigger Enabled="true" Id="7c1e5a10-21c3-4b8e-9f5a-2d6b7c8e9f01" Name="[14] 魔法绒毯 19060 B1C0 落位/B831 跳格（三块全量）→ v7a fireicemove" RegularExpression="^.{15}\S+ 14:(?&lt;sid&gt;4.{7}):(?:[^:]|: )*:(?&lt;aid&gt;B1C0|B831):(?:[^:]|: )*:(?&lt;tid&gt;[^:]*):(?:[^:]|: )*:(?&lt;ct&gt;[^:]+):(?&lt;x&gt;[^:]+):(?&lt;y&gt;[^:]+):(?&lt;z&gt;[^:]+):(?&lt;h&gt;[^:]+)" Sequential="True">
+            <Actions>
+              <Action OrderNumber="1" ActionType="NamedCallback" Asynchronous="False" NamedCallbackName="command" NamedCallbackParam="/dmuauto v7a fireicemove ${aid} ${sid} ${x} ${y}" />
+            </Actions>
+          </Trigger>
+          <Trigger Enabled="true" Id="110f215c-0033-403b-b62c-d086005b5ccf" Name="[03] 关键小怪（家臣/剑气/落石）→ v7a add" RegularExpression="^.{15}\S+ 03:(?&lt;sid&gt;4.{7}):[^:]*:(?:[^:]*:){6}(?&lt;bnpc&gt;1909[89]|1910[0-2]|19227|19518):(?:[^:]*:){6}(?&lt;x&gt;[^:]+):(?&lt;y&gt;[^:]+):(?&lt;z&gt;[^:]+):(?&lt;h&gt;[^:]+)" Sequential="True">
+            <Actions>
+              <Action OrderNumber="1" ActionType="NamedCallback" Asynchronous="False" NamedCallbackName="command" NamedCallbackParam="/dmuauto v7a add ${bnpc} ${x} ${y} ${h}" />
+            </Actions>
+          </Trigger>
+          <Trigger Enabled="true" Id="1cea0b0e-74f3-4388-9e79-22b45a11573e" Name="[110F] 回转幻舞幻影 19057 → v7a add" RegularExpression="^.{15}\S+ 110F:4.{7}:[^:]*:[^:]*:19057:(-769|-770)[^:]*:-81[45][^:]*:[^:]*:(?&lt;h&gt;[^:]*)" Sequential="True">
+            <Actions>
+              <Action OrderNumber="1" ActionType="NamedCallback" Asynchronous="False" NamedCallbackName="command" NamedCallbackParam="/dmuauto v7a add 19057 0 0 ${h}" />
+            </Actions>
+          </Trigger>
+          <Trigger Enabled="true" Id="a70c3d86-5e66-47f4-bd3a-c9a2df2675e1" Name="[107] 落石岩块 B687 → v7a cast B687" RegularExpression="^.{15}\S+ 107:(?&lt;sid&gt;4.{7}):(?&lt;aid&gt;B687):(?&lt;x&gt;16[^:]+):(?&lt;y&gt;[^:]+):(?&lt;z&gt;[^:]+):(?&lt;h&gt;[^:]+)" Sequential="True">
+            <Actions>
+              <Action OrderNumber="1" ActionType="NamedCallback" Asynchronous="False" NamedCallbackName="command" NamedCallbackParam="/dmuauto v7a cast B687 ${x} ${y} 0 0 0 0" />
+            </Actions>
+          </Trigger>
+          <Trigger Enabled="true" Id="a3f7c2e1-4b6d-4c8a-9e2f-7d1a5b3c8e10" Name="[35] 连线 0x23 Tether(0011等) → v7a tether" RegularExpression="^35\|[^|]*\|(?&lt;sid&gt;[0-9A-F]{8})\|[^|]*\|(?&lt;tid&gt;[0-9A-F]{8})\|[^|]*\|[^|]*\|[^|]*\|(?&lt;type&gt;[0-9A-F]{4})\|" Sequential="True">
+            <Actions>
+              <Action OrderNumber="1" ActionType="NamedCallback" Asynchronous="False" NamedCallbackName="command" NamedCallbackParam="/dmuauto v7a tether ${type} ${sid} ${tid}" />
+            </Actions>
+          </Trigger>
+          <Trigger Enabled="true" Id="b9e4d3f2-5c7a-4d1b-8f3e-6a2c9d4b7e21" Name="[4367] 幻影分身 19057 坐标 → v7a clone" RegularExpression="^.{15}\S+ 110F:(?&lt;sid&gt;[0-9A-F]{8}):[^:]*:[^:]*:19057:(?&lt;x&gt;[^:]+):(?&lt;y&gt;[^:]+):[^:]*:(?&lt;h&gt;[^:]+)" Sequential="True">
+            <Actions>
+              <Action OrderNumber="1" ActionType="NamedCallback" Asynchronous="False" NamedCallbackName="command" NamedCallbackParam="/dmuauto v7a clone ${sid} ${x} ${y} ${h}" />
+            </Actions>
+          </Trigger>
+          <Trigger Enabled="true" Id="d5c19ca6-d858-43a7-8856-8ac441fdcd4c" Name="[1023] 连线（水流链等）→ v7a tether" RegularExpression="^.{15}\S+ 1023:(?&lt;type&gt;[0-9A-F]{4}):(?&lt;sid&gt;.{8}):(?:[^:]*:){7}(?&lt;tid&gt;.{8}):" Sequential="True">
+            <Actions>
+              <Action OrderNumber="1" ActionType="NamedCallback" Asynchronous="False" NamedCallbackName="command" NamedCallbackParam="/dmuauto v7a tether ${type} ${sid} ${tid}" />
+            </Actions>
+          </Trigger>
+                  <Trigger Enabled="true" Id="c3a91d77-5b04-4e26-8a3f-6d1b27c94e05" Name="[107] 连线角色对 V7A_TETHER → v7a tether" RegularExpression="^.{15}\S+ 107:V7A_TETHER:(?&lt;action&gt;[A-Za-z0-9]+):(?&lt;r1&gt;T|H|D1|D2):(?&lt;r2&gt;T|H|D1|D2)" Sequential="True">
+            <Actions>
+              <Action OrderNumber="1" ActionType="NamedCallback" Asynchronous="False" NamedCallbackName="command" NamedCallbackParam="/dmuauto v7a tether ${action} ${r1} ${r2}" />
+            </Actions>
+          </Trigger></Triggers>
+      </Folder>
+    </Folders>
+  </ExportedFolder>
+</TriggernometryExport>
