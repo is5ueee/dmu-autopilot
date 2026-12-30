@@ -5,7 +5,7 @@
 本仓库**不存放插件源码**，只放：
 
 - `pluginmaster.json` —— 插件索引，供卫月 / Dalamud 读取
-- `triggers/V7a_AutoPilot.xml` —— Triggernometry 触发器（异闻商客奇谭 4 人自动处理，45 条）
+- `triggers/V7a_AutoPilot.xml` —— Triggernometry 触发器（异闻商客奇谭 4 人自动处理，49 条）
 - `triggers/version.json` —— 触发器版本清单（版本号、SHA256、条数）
 - Release 里的 `DmuAutoPilot.zip` —— 插件本体（DLL + 清单）
 
@@ -52,7 +52,7 @@ https://is5ueee.github.io/dmu-autopilot/triggers/V7a_AutoPilot.xml
 https://is5ueee.github.io/dmu-autopilot/triggers/version.json
 ```
 
-当前版本清单应为 `version: 0.6.0`、`triggerCount: 45`、`sha256` 以 `3326d5c8` 开头。
+当前版本清单应为 `version: 0.6.59`、`triggerCount: 49`、`sha256` 以 `50388be6` 开头。
 
 ## 三、重要：先禁用本地 V7a，避免双触发
 
@@ -74,4 +74,17 @@ https://is5ueee.github.io/dmu-autopilot/triggers/version.json
 
 ## 当前状态
 
-首个版本尚未发布，`pluginmaster.json` 暂为空数组（`[]`）。等 GUI 冒烟与最终回归通过后，会发布第一个 Release 并填充索引。
+已发布 **0.6.59 正式版**（实机回归：老二、老三均 0 失误，五项验收全过）。
+
+| 项目 | 值 |
+| --- | --- |
+| 插件版本 | `0.6.59`（`DmuAutoPilot.dll`，367,616 B，SHA256 `4AC7BCD1237CD940795067CBACCF9ECD6CB410E4E21E6D68EF8512854FCBE97E`） |
+| 插件包 | [DmuAutoPilot-0.6.59.zip](https://github.com/is5ueee/dmu-autopilot/releases/download/0.6.59/DmuAutoPilot-0.6.59.zip) |
+| 触发器 | `V7a_AutoPilot.xml` 49 条，SHA256 `50388be6dd8da10ab9a42682e7440af949925b72d59a76b916300cdf83bde090` |
+| 配套仿生石 | sim 0.60 `Simulant.dll`，6,374,400 B，SHA256 `2CF581A592DC667F25D15E2CADACE54334D1888977A3955225269D0E413B0B20` |
+
+### 读日志时的两点说明
+
+1. **`verdict summary` 里的 `samples` 不是 sim 的采样数**：它是插件自己的进块计数（插件内部累加的判块次数），与仿生石 sim 日志里的 `208` 等数字不同源，两者不能互相校验、也不该拿来对账。
+2. **`session start` 的 `id=<tag>-N` 里的 `N` 不严格递增**：该序号只用于同一会话内标识不同个体，计数器在某些重入/分支路径下可能回退或跳号，看到 `-3` 出现在 `-5` 之后属正常现象，不要当成丢数据。
+

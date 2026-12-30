@@ -232,6 +232,26 @@
               <Action OrderNumber="1" ActionType="NamedCallback" Asynchronous="False" NamedCallbackName="command" NamedCallbackParam="/dmuauto v7a cast B687 ${x} ${y} 0 0 0 0" />
             </Actions>
           </Trigger>
+          <Trigger Enabled="true" Id="da40f815-af05-486d-b63c-9c018c32995b" Name="[107] B1A6 分身读条 V7A_CAST → v7a cast" RegularExpression="^.{15}\S+ 107:V7A_CAST:B1A6:(?&lt;x&gt;[^:]+):(?&lt;y&gt;[^:]+):(?&lt;z&gt;[^:]+):(?&lt;h&gt;[^:]+):(?&lt;ct&gt;[^:]+)(?::(?&lt;t&gt;[0-9.]+))?$" Sequential="True">
+            <Actions>
+              <Action OrderNumber="1" ActionType="NamedCallback" Asynchronous="False" NamedCallbackName="command" NamedCallbackParam="/dmuauto v7a cast B1A6 ${x} ${y} ${h} ${ct} ${t}" />
+            </Actions>
+          </Trigger>
+          <Trigger Enabled="true" Id="20db2ad6-3af8-4eb1-93ca-336ed9d05299" Name="[107] B69D 波次面积 V7A_AREAS → v7a areas" RegularExpression="^.{15}\S+ 107:V7A_AREAS:B69D:(?&lt;wave&gt;[0-9]+):(?&lt;n&gt;[0-9]+):(?&lt;seg&gt;[^ ]+?)(?::(?&lt;t&gt;[0-9.]+))?$" Sequential="True">
+            <Actions>
+              <Action OrderNumber="1" ActionType="NamedCallback" Asynchronous="False" NamedCallbackName="command" NamedCallbackParam="/dmuauto v7a areas B69D ${wave} ${n} ${seg} ${t}" />
+            </Actions>
+          </Trigger>
+          <Trigger Enabled="true" Id="0f1df6de-02d3-454d-b49e-add60e037ecd" Name="[107] V7A_QIFLOOR → v7a qifloor" RegularExpression="^.{15}\S+ 107:V7A_QIFLOOR:(?&lt;n&gt;[0-9]+):(?&lt;seg&gt;[^ ]+?)(?::(?&lt;t&gt;[0-9.]+))?$" Sequential="True">
+            <Actions>
+              <Action OrderNumber="1" ActionType="NamedCallback" Asynchronous="False" NamedCallbackName="command" NamedCallbackParam="/dmuauto v7a qifloor ${n} ${seg} ${t}" />
+            </Actions>
+          </Trigger>
+          <Trigger Enabled="true" Id="084fa6a0-9c84-49b0-aac0-5613b1293cef" Name="[107] V7A_TOWER_R → v7a towerr" RegularExpression="^.{15}\S+ 107:V7A_TOWER_R:(?&lt;round&gt;[0-9]+):(?&lt;x&gt;[^:]+):(?&lt;y&gt;[^:]+):(?&lt;code&gt;[^:]+?)(?::(?&lt;role&gt;T|H|D1|D2))?(?::(?&lt;t&gt;[0-9.]+))?$" Sequential="True">
+            <Actions>
+              <Action OrderNumber="1" ActionType="NamedCallback" Asynchronous="False" NamedCallbackName="command" NamedCallbackParam="/dmuauto v7a towerpos_r ${round} ${x} ${y} ${code} ${role} ${t}" />
+            </Actions>
+          </Trigger>
           <Trigger Enabled="true" Id="a3f7c2e1-4b6d-4c8a-9e2f-7d1a5b3c8e10" Name="[35] 连线 0x23 Tether(0011等) → v7a tether" RegularExpression="^35\|[^|]*\|(?&lt;sid&gt;[0-9A-F]{8})\|[^|]*\|(?&lt;tid&gt;[0-9A-F]{8})\|[^|]*\|[^|]*\|[^|]*\|(?&lt;type&gt;[0-9A-F]{4})\|" Sequential="True">
             <Actions>
               <Action OrderNumber="1" ActionType="NamedCallback" Asynchronous="False" NamedCallbackName="command" NamedCallbackParam="/dmuauto v7a tether ${type} ${sid} ${tid}" />
