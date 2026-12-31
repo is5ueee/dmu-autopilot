@@ -1,40 +1,40 @@
 [
-  {
-    "Author": "is5ueee",
-    "Name": "DmuAutoPilot",
-    "Punchline": "绝妖星 8 人与异闻商客奇谭 4 人共用的自动跑本桥：走位、面向、技能/坦克LB、异闻机制状态机。",
-    "Description": "同一插件服务两套互相独立的 Triggernometry 触发器：绝妖星 8 人（区域 1363，DMU_AutoPilot.xml）与异闻商客奇谭 4 人（区域 1317，V7a_AutoPilot.xml）。\n\n【命令】\n/dmuauto on|off：总开关（默认开启）\n/dmuauto role T|H|D1|D2（异闻 4 人）或 MT|ST|H1|H2|D1|D2|D3|D4（绝妖星 8 人）\n/dmuauto status / probe / stop\n/dmuauto move on|off：自动走位开关；/dmuauto move <x> <y> [sprint]：走位\n/dmuauto u7b <cx> <cy> <ox> <oy> <dirKind> <dirVal> <label>：bby 中心+偏移+旋转位置定义（异闻同样可用）\n/dmuauto face <x> <y> / faceaway <x> <y>：面向/背对\n/dmuauto antikb / jump / kb / ifstatus：防击退、跳跃、击退、状态条件走位\n/dmuauto cast <actionId> [self|tank|healer|dps1|dps2|party1..4|target] [x y]：释放技能\n/dmuauto lb：释放极限技（坦克释放即坦克 LB）\n/dmuauto say <text>：本地 Echo 回显\n/dmuauto v7a <event ...>：异闻事件与自动决策（由 V7a_AutoPilot.xml 转发）\n/dmuauto trace [on|off|dir <目录>]：实机调试日志（默认 文档\\DmuAutoPilot\\trace）\n\n【固定 4 人配置】\nPLD(T)+SGE(H)+MCH(D1)+BLM(D2)；未声明 role 时按职业自动判定。\n\n【限制】\n- 需要 vnavmesh 已加载且当前地图寻路网格就绪。\n- 输出循环交给 AEAssist4（或同类）；减伤/治疗由 AE 时间轴执行；本插件负责机制走位、面向/背对、强制位移与坦克 LB。\n- 两套触发器按区域 1317/1363 过滤，互不串包。",
-    "Changelog": "0.6.59 正式版：实机回归通过（老二、老三均 0 失误，五项验收全过）。配套触发器 V7a_AutoPilot.xml 49 条，含 V7A_CAST / V7A_TOWER_R / V7A_AREAS / V7A_QIFLOOR 的 ${t} 参数转发与 V7A_TOWER_R 的 ${role} 转发；配套仿生石 sim 0.60。",
-    "Tags": [
-      "auto",
-      "dmu",
-      "v7a",
-      "criterion"
-    ],
-    "CategoryTags": [
-      "其他"
-    ],
-    "IsHide": false,
-    "InternalName": "DmuAutoPilot",
-    "AssemblyVersion": "0.6.59.0",
-    "RepoUrl": "https://github.com/is5ueee/dmu-autopilot",
-    "ApplicableVersion": "any",
-    "DalamudApiLevel": 15,
-    "DownloadCount": 0,
-    "LastUpdate": 1798618935,
-    "DownloadLinkInstall": "https://github.com/is5ueee/dmu-autopilot/releases/download/0.6.59/DmuAutoPilot-0.6.59.zip",
-    "DownloadLinkUpdate": "https://github.com/is5ueee/dmu-autopilot/releases/download/0.6.59/DmuAutoPilot-0.6.59.zip",
-    "DownloadLinkTesting": null,
-    "LoadRequiredState": 0,
-    "LoadSync": false,
-    "LoadPriority": 0,
-    "CanUnloadAsync": false,
-    "ImageUrls": null,
-    "IconUrl": null,
-    "AcceptsFeedback": false,
-    "FeedbackMessage": null,
-    "TestingAssemblyVersion": null,
-    "TestingDalamudApiLevel": null,
-    "IsTestingExclusive": false
-  }
+    {
+        "Author":  "is5ueee",
+        "Name":  "DmuAutoPilot",
+        "Punchline":  "绝妖星 8 人与异闻商客奇谭 4 人共用的自动跑本桥：走位、面向、技能/坦克LB、异闻机制状态机。",
+        "Description":  "同一插件服务两套互相独立的 Triggernometry 触发器：绝妖星 8 人（区域 1363，DMU_AutoPilot.xml）与异闻商客奇谭 4 人（区域 1317，V7a_AutoPilot.xml）。\n\n【命令】\n/dmuauto on|off\n/dmuauto role T|H|D1|D2 或 MT|ST|H1|H2|D1|D2|D3|D4\n/dmuauto status / probe / stop\n/dmuauto move on|off / move \u003cx\u003e \u003cy\u003e [sprint]\n/dmuauto u7b \u003ccx\u003e \u003ccy\u003e \u003cox\u003e \u003coy\u003e \u003cdirKind\u003e \u003cdirVal\u003e \u003clabel\u003e\n/dmuauto face \u003cx\u003e \u003cy\u003e / faceaway \u003cx\u003e \u003cy\u003e\n/dmuauto antikb / jump / kb / ifstatus\n/dmuauto cast \u003cactionId\u003e [target] [x y]\n/dmuauto lb\n/dmuauto say \u003ctext\u003e\n/dmuauto v7a \u003cevent ...\u003e\n/dmuauto trace [on|off|dir \u003c目录\u003e]\n\n【固定 4 人配置】PLD(T)+SGE(H)+MCH(D1)+BLM(D2)；未声明 role 时按职业自动判定。\n\n【限制】\n- 需要 vnavmesh 已加载且当前地图寻路网格就绪。\n- 输出循环交给 AEAssist4（或同类）；本插件负责机制走位、面向/背对、强制位移与坦克 LB。\n- 两套触发器按区域 1317/1363 过滤，互不串包。",
+        "Changelog":  "0.6.97 正式版：实机两局 0 失误（trace version=0.6.97，R1 20:11:08 / R2 20:16:42 自然结束）。配套触发器 V7a_AutoPilot.xml 52 条（新增 V7A_PILLARWAVE 火柱逐波格、V7A_GEMJUDGE 辉石判定、V7A_CURSEGRID 火灵诅咒安全格），配套仿生石 sim 0.75。",
+        "Tags":  [
+                     "auto",
+                     "dmu",
+                     "v7a",
+                     "criterion"
+                 ],
+        "CategoryTags":  [
+                             "其他"
+                         ],
+        "IsHide":  false,
+        "InternalName":  "DmuAutoPilot",
+        "AssemblyVersion":  "0.6.97.0",
+        "RepoUrl":  "https://github.com/is5ueee/dmu-autopilot",
+        "ApplicableVersion":  "any",
+        "DalamudApiLevel":  15,
+        "DownloadCount":  0,
+        "LastUpdate":  1798749092,
+        "DownloadLinkInstall":  "https://github.com/is5ueee/dmu-autopilot/releases/download/0.6.97/DmuAutoPilot-0.6.97.zip",
+        "DownloadLinkUpdate":  "https://github.com/is5ueee/dmu-autopilot/releases/download/0.6.97/DmuAutoPilot-0.6.97.zip",
+        "DownloadLinkTesting":  null,
+        "LoadRequiredState":  0,
+        "LoadSync":  false,
+        "LoadPriority":  0,
+        "CanUnloadAsync":  false,
+        "ImageUrls":  null,
+        "IconUrl":  null,
+        "AcceptsFeedback":  false,
+        "FeedbackMessage":  null,
+        "TestingAssemblyVersion":  null,
+        "TestingDalamudApiLevel":  null,
+        "IsTestingExclusive":  false
+    }
 ]

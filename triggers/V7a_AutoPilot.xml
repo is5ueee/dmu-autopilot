@@ -1,7 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<TriggernometryExport PluginVersion="2.4.3.0">
-  <ExportedFolder Id="24911302-124c-4a5f-912c-5f17df94b414" Enabled="true" Name="异闻商客奇谭 4 人自动处理（V7a-Auto v0.6.0 · ACT→鲶鱼精→DmuAutoPilot）" RawEnvironmentVariables="prefix = V7aAuto&#xD;&#xA;zone = 1317" FFXIVZoneFilterEnabled="False" FfxivZoneFilterRegularExpression="^(1317|525|异闻商客奇谭)$">
-    <Folders>
+<?xml version="1.0" encoding="utf-8"?><TriggernometryExport PluginVersion="2.4.3.0"><ExportedFolder Id="24911302-124c-4a5f-912c-5f17df94b414" Enabled="true" Name="异闻商客奇谭 4 人自动处理（V7a-Auto v0.6.0 · ACT→鲶鱼精→DmuAutoPilot）" RawEnvironmentVariables="prefix = V7aAuto&#xD;&#xA;zone = 1317" FFXIVZoneFilterEnabled="False" FfxivZoneFilterRegularExpression="^(1317|525|异闻商客奇谭)$"><Folders>
       <Folder Id="3dc2b84e-b364-4be6-a78c-d2b484a4023b" Enabled="true" Name="0.总开关与说明（输入 /e v7aauto …）">
         <Triggers>
           <Trigger Enabled="true" Id="31e1f079-6554-4f89-8c84-1bc6ae30a96c" Name="[开关] /e v7aauto on｜开启自动走位/面向/机制处理" RegularExpression="^.{15}\S+ 00:0038:: *(?i)v7aauto +on *$" Sequential="True">
@@ -267,12 +264,29 @@
               <Action OrderNumber="1" ActionType="NamedCallback" Asynchronous="False" NamedCallbackName="command" NamedCallbackParam="/dmuauto v7a tether ${type} ${sid} ${tid}" />
             </Actions>
           </Trigger>
-                  <Trigger Enabled="true" Id="c3a91d77-5b04-4e26-8a3f-6d1b27c94e05" Name="[107] 连线角色对 V7A_TETHER → v7a tether" RegularExpression="^.{15}\S+ 107:V7A_TETHER:(?&lt;action&gt;[A-Za-z0-9]+):(?&lt;r1&gt;T|H|D1|D2):(?&lt;r2&gt;T|H|D1|D2)" Sequential="True">
+          <Trigger Enabled="true" Id="c3a91d77-5b04-4e26-8a3f-6d1b27c94e05" Name="[107] 连线角色对 V7A_TETHER → v7a tether" RegularExpression="^.{15}\S+ 107:V7A_TETHER:(?&lt;action&gt;[A-Za-z0-9]+):(?&lt;r1&gt;T|H|D1|D2):(?&lt;r2&gt;T|H|D1|D2)" Sequential="True">
             <Actions>
               <Action OrderNumber="1" ActionType="NamedCallback" Asynchronous="False" NamedCallbackName="command" NamedCallbackParam="/dmuauto v7a tether ${action} ${r1} ${r2}" />
             </Actions>
-          </Trigger></Triggers>
+          </Trigger>
+          <Trigger Enabled="true" Id="c4f1a2d7-9b3e-4a61-8f52-1d7b0a6e3c21" Name="[走位] sim 107 V7A_PILLARWAVE｜火柱逐波格坐标 → /dmuauto v7a pillarwave" RegularExpression="^.{15}\S+ 107:V7A_PILLARWAVE:(?&lt;n&gt;[0-9]+):(?&lt;seg&gt;[^ ]+?)(?::(?&lt;t&gt;[0-9.]+))?$" Sequential="True">
+            <Actions>
+              <Action OrderNumber="1" ActionType="NamedCallback" Asynchronous="False" NamedCallbackName="command" NamedCallbackParam="/dmuauto v7a pillarwave ${n} ${seg} ${t}" />
+              <Action OrderNumber="2" ActionType="LogMessage" LogMessageText="[V7aAuto] 火柱波次格坐标已转发（sim 107 V7A_PILLARWAVE）" LogProcess="True" LogProcessACT="True" />
+            </Actions>
+          </Trigger>
+          <Trigger Enabled="true" Id="8d2b6f40-3c95-4e17-b0a8-5f6c1e9d7a43" Name="[走位] sim 107 V7A_GEMJUDGE｜辉石判定几何 → /dmuauto v7a gemjudge" RegularExpression="^.{15}\S+ 107:V7A_GEMJUDGE:(?&lt;seg&gt;[^ ]+?)(?::(?&lt;t&gt;[0-9.]+))?$" Sequential="True">
+            <Actions>
+              <Action OrderNumber="1" ActionType="NamedCallback" Asynchronous="False" NamedCallbackName="command" NamedCallbackParam="/dmuauto v7a gemjudge ${seg} ${t}" />
+              <Action OrderNumber="2" ActionType="LogMessage" LogMessageText="[V7aAuto] 辉石判定几何已转发（sim 107 V7A_GEMJUDGE）" LogProcess="True" LogProcessACT="True" />
+            </Actions>
+          </Trigger>
+          <Trigger Enabled="true" Id="a7e3c918-5d20-4b7f-9c14-2e8b6f0d5a72" Name="[走位] sim 107 V7A_CURSEGRID｜火灵诅咒组安全格 → /dmuauto v7a cursegrid" RegularExpression="^.{15}\S+ 107:V7A_CURSEGRID:(?&lt;seg&gt;[^ ]+?)(?::(?&lt;t&gt;[0-9.]+))?$" Sequential="True">
+            <Actions>
+              <Action OrderNumber="1" ActionType="NamedCallback" Asynchronous="False" NamedCallbackName="command" NamedCallbackParam="/dmuauto v7a cursegrid ${seg} ${t}" />
+              <Action OrderNumber="2" ActionType="LogMessage" LogMessageText="[V7aAuto] 火灵诅咒组安全格已转发（sim 107 V7A_CURSEGRID）" LogProcess="True" LogProcessACT="True" />
+            </Actions>
+          </Trigger>
+        </Triggers>
       </Folder>
-    </Folders>
-  </ExportedFolder>
-</TriggernometryExport>
+    </Folders></ExportedFolder></TriggernometryExport>

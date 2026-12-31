@@ -1,7 +1,7 @@
 {
-    "version":  "0.6.59",
-    "sha256":  "50388be6dd8da10ab9a42682e7440af949925b72d59a76b916300cdf83bde090",
-    "triggerCount":  49,
-    "updatedAt":  "2026-12-30T16:42:15+08:00",
-    "source":  "V7a_AutoPilot.xml（Triggernometry 导出文件夹：异闻商客奇谭 4 人自动处理，区域 1317；含 V7A_CAST/V7A_TOWER_R/V7A_AREAS/V7A_QIFLOOR 的 ${t} 与 V7A_TOWER_R 的 ${role} 转发）"
+    "version":  "0.6.97",
+    "sha256":  "ef5c7ac0dcf6fbe0fd18e3223e7400e612a8721835e676a35a24708ae1a7d9a4",
+    "triggerCount":  52,
+    "updatedAt":  "2026-12-31T20:31:31+08:00",
+    "source":  "V7a_AutoPilot.xml（Triggernometry 导出文件夹：异闻商客奇谭 4 人自动处理，区域 1317；0.6.97 新增 V7A_PILLARWAVE / V7A_GEMJUDGE / V7A_CURSEGRID）"
 }

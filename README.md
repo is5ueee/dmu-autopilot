@@ -5,7 +5,7 @@
 本仓库**不存放插件源码**，只放：
 
 - `pluginmaster.json` —— 插件索引，供卫月 / Dalamud 读取
-- `triggers/V7a_AutoPilot.xml` —— Triggernometry 触发器（异闻商客奇谭 4 人自动处理，49 条）
+- `triggers/V7a_AutoPilot.xml` —— Triggernometry 触发器（异闻商客奇谭 4 人自动处理，52 条）
 - `triggers/version.json` —— 触发器版本清单（版本号、SHA256、条数）
 - Release 里的 `DmuAutoPilot.zip` —— 插件本体（DLL + 清单）
 
@@ -52,7 +52,7 @@ https://is5ueee.github.io/dmu-autopilot/triggers/V7a_AutoPilot.xml
 https://is5ueee.github.io/dmu-autopilot/triggers/version.json
 ```
 
-当前版本清单应为 `version: 0.6.59`、`triggerCount: 49`、`sha256` 以 `50388be6` 开头。
+当前版本清单应为 `version: 0.6.97`、`triggerCount: 52`、`sha256` 以 `ef5c7ac0` 开头。
 
 ## 三、重要：先禁用本地 V7a，避免双触发
 
@@ -74,14 +74,36 @@ https://is5ueee.github.io/dmu-autopilot/triggers/version.json
 
 ## 当前状态
 
-已发布 **0.6.59 正式版**（实机回归：老二、老三均 0 失误，五项验收全过）。
+已发布 **0.6.97 正式版**（实机两局 0 失误，用户确认达标发布；trace `version=0.6.97`，R1 20:11:08 / R2 20:16:42 自然结束）。
 
 | 项目 | 值 |
 | --- | --- |
-| 插件版本 | `0.6.59`（`DmuAutoPilot.dll`，367,616 B，SHA256 `4AC7BCD1237CD940795067CBACCF9ECD6CB410E4E21E6D68EF8512854FCBE97E`） |
-| 插件包 | [DmuAutoPilot-0.6.59.zip](https://github.com/is5ueee/dmu-autopilot/releases/download/0.6.59/DmuAutoPilot-0.6.59.zip) |
-| 触发器 | `V7a_AutoPilot.xml` 49 条，SHA256 `50388be6dd8da10ab9a42682e7440af949925b72d59a76b916300cdf83bde090` |
-| 配套仿生石 | sim 0.60 `Simulant.dll`，6,374,400 B，SHA256 `2CF581A592DC667F25D15E2CADACE54334D1888977A3955225269D0E413B0B20` |
+| 插件版本 | `0.6.97`（`DmuAutoPilot.dll`，436,224 B，SHA256 `BCFC8F0C912DD277D19282B0FF82FD71D9920DE1D8019213EC83D27AE2576AA3`） |
+| 插件包 | [DmuAutoPilot-0.6.97.zip](https://github.com/is5ueee/dmu-autopilot/releases/download/0.6.97/DmuAutoPilot-0.6.97.zip)，168,279 B，SHA256 `7F5E87C6AC0357DAE5A2E7A7C98BF99DFF38CCFA69C24D1F1AA875E7A57A4A15` |
+| 触发器 | `V7a_AutoPilot.xml` 52 条，31,174 B，SHA256 `ef5c7ac0dcf6fbe0fd18e3223e7400e612a8721835e676a35a24708ae1a7d9a4` |
+| 配套仿生石 | sim 0.75 `Simulant.dll`，6,422,528 B，SHA256 `08B6ED696A84F9B8994045AAF02DB84D6007EAD604FCDC3EDF41376459E8FF14` |
+| 一键部署包 | [DmuAutoPilot_0.6.97_sim0.75_XML52.zip](https://github.com/is5ueee/dmu-autopilot/releases/download/0.6.97/DmuAutoPilot_0.6.97_sim0.75_XML52.zip)，2,610,274 B，SHA256 `5A0FA65D4D22C7583288DB4CC1EB84764BE81D1181623FA6F71627E618E924C4` |
+
+### 0.6.97 相对 0.6.59 的变化
+
+- 触发器 49 → **52 条**，新增 `V7A_PILLARWAVE`（火柱逐波格）、`V7A_GEMJUDGE`（辉石判定几何）、`V7A_CURSEGRID`（火灵诅咒组安全格）；原有 49 条逐字未改。
+- 插件 0.6.59 → 0.6.97 配套上述三条机制；仿生石 sim 0.60 → 0.75。
+
+### 已知 P1（不阻塞发布）
+
+1. **role 预判目标偏差**：按 role 预判的落点会在 **344ms 后纠偏**，首帧站位可能先偏一次再拉回。
+2. **火灵诅咒 debuff 缺 T 属性**：属 **sim 回放包数据缺口**，实机 debuff 数据正常。
+3. **辉石 band inside=1 路径未覆盖**：该分支尚无样本，属未验证而非已知失败。
+
+### 校验方式
+
+```powershell
+Get-FileHash .\DmuAutoPilot-0.6.97.zip -Algorithm SHA256
+Get-FileHash .\triggers\V7a_AutoPilot.xml -Algorithm SHA256
+Get-FileHash .\sim\Simulant.dll -Algorithm SHA256
+```
+
+一键部署包内附 `SHA256SUMS.txt` 与 `安装说明.txt`。
 
 ### 读日志时的两点说明
 
